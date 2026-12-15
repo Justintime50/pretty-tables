@@ -1,7 +1,5 @@
 from typing import (
     Any,
-    List,
-    Optional,
 )
 
 
@@ -27,7 +25,7 @@ class Colors:
     none = "\033[0m"  # Same as `reset`
 
 
-def _format_table(table: List[Any], colors: Optional[List[Colors]] = None, truthy: Optional[int] = None) -> str:
+def _format_table(table: list[Any], colors: list[Colors] | None = None, truthy: int | None = None) -> str:
     """Take table data and format it into a pretty table.
 
     This includes adding lines for columns and uniform spacing.
@@ -73,7 +71,7 @@ def _format_table(table: List[Any], colors: Optional[List[Colors]] = None, truth
                 table_left_border
                 + table_column_divider.join(
                     f"{'' if line_number == 0 else truthy_color if bool(line[truthy]) else non_truthy_color}"
-                    f"{str(item):{col_widths[i]}}{Colors.reset}"
+                    f"{item!s:{col_widths[i]}}{Colors.reset}"
                     for i, item in enumerate(line)
                 )
                 + table_right_boder
@@ -83,7 +81,7 @@ def _format_table(table: List[Any], colors: Optional[List[Colors]] = None, truth
             complete_table.append(
                 table_left_border
                 + table_column_divider.join(
-                    f"{colors[i] if len(colors) > i else Colors.none}{str(item):{col_widths[i]}}{Colors.reset}"
+                    f"{colors[i] if len(colors) > i else Colors.none}{item!s:{col_widths[i]}}{Colors.reset}"
                     for i, item in enumerate(line)
                 )
                 + table_right_boder

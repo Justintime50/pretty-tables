@@ -1,7 +1,5 @@
 from typing import (
     Any,
-    List,
-    Optional,
 )
 
 from pretty_tables.formatting import (
@@ -11,11 +9,11 @@ from pretty_tables.formatting import (
 
 
 def create(
-    headers: List[Any],
-    rows: List[List[Any]],
-    empty_cell_placeholder: Optional[str] = None,
-    colors: Optional[List[Colors]] = None,
-    truthy: Optional[int] = None,
+    headers: list[Any],
+    rows: list[list[Any]],
+    empty_cell_placeholder: str | None = None,
+    colors: list[Colors] | None = None,
+    truthy: int | None = None,
 ) -> str:
     """Create a pretty table with headers and rows.
 
@@ -50,7 +48,7 @@ def create(
 
 
 def _validate_table_input(
-    headers: List[Any], rows: List[List[Any]], truthy: Optional[int] = None, colors: Optional[List] = None
+    headers: list[Any], rows: list[list[Any]], truthy: int | None = None, colors: list | None = None
 ):
     """Validate table input checking that headers and rows are set and each are a
     valid list and correct length.

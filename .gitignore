@@ -2,6 +2,7 @@ __pycache__
 .coverage
 .DS_Store
 .idea
+.env
 *.egg-info
 *.lcov
 build
