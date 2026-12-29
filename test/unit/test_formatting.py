@@ -105,3 +105,22 @@ def test_create_table_with_default_truthy_out_of_range_column(headers, rows):
         )
 
     assert "The column specified for truthy values does not exist. Column: 5" in str(exc.value)
+
+
+def test_create_table_with_truthy_first_column():
+    output = pretty_tables.create(
+        headers=["A", "B"],
+        rows=[[True, "x"], [False, "y"]],
+        colors=[pretty_tables.Colors.cyan, pretty_tables.Colors.purple],
+        truthy=0,
+    )
+
+    reset = pretty_tables.Colors.reset
+    cyan = pretty_tables.Colors.cyan
+    purple = pretty_tables.Colors.purple
+    assert output.splitlines() == [
+        f"| A    {reset} | B{reset} |",
+        "| ----- | - |",
+        f"| {cyan}True {reset} | {cyan}x{reset} |",
+        f"| {purple}False{reset} | {purple}y{reset} |",
+    ]

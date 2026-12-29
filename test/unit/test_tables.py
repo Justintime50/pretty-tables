@@ -105,14 +105,47 @@ def test_validate_table_input_mismatching_column_length():
     assert "Row 1 has 1 column(s) which does not match the table columns of 2." in str(error.value)
 
 
-def test_validate_table_with_default_truthy_not_enough_colors(headers, rows):
+@pytest.mark.parametrize("truthy", [0, 3])
+def test_validate_table_with_default_truthy_not_enough_colors(headers, rows, truthy):
     with pytest.raises(ValueError) as exc:
         _ = pretty_tables.create(
             headers=headers,
             rows=rows,
             empty_cell_placeholder="No data",
             colors=[pretty_tables.Colors.cyan],
-            truthy=3,
+            truthy=truthy,
         )
 
     assert "When using the truthy option, you must specify two colors, or no colors" in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "test_headers, test_rows, expected",
+    [
+        (
+            ["A", "B"],
+            [[1, "x"], [2, "y"], [1, "x"]],
+            [
+                "| A | B |",
+                "| - | - |",
+                "| 1 | x |",
+                "| 2 | y |",
+                "| 1 | x |",
+            ],
+        ),
+        (
+            ["A", "B"],
+            [["A", "B"], ["c", "d"]],
+            [
+                "| A | B |",
+                "| - | - |",
+                "| A | B |",
+                "| c | d |",
+            ],
+        ),
+    ],
+)
+def test_create_table_separator_only_after_headers(test_headers, test_rows, expected):
+    output = pretty_tables.create(headers=test_headers, rows=test_rows)
+
+    assert output.splitlines() == expected

@@ -69,7 +69,7 @@ def _validate_table_input(
     if colors:
         if not isinstance(colors, list):
             raise ValueError("Colors are set but are not a proper list.")
-        if truthy:
+        if truthy is not None:
             # Check if the input has the correct number of colors for truthy coloring
             valid_num_color_entries = {0, 2}
             if colors and (len(colors) not in valid_num_color_entries):

@@ -46,7 +46,7 @@ def _format_table(table: list[Any], colors: list[Colors] | None = None, truthy: 
     col_widths = [max(len(str(item)) for item in column) for column in zip(*table)]
 
     for line_number, line in enumerate(table):
-        if line == table[1]:
+        if line_number == 1:
             # Add horizontal separator between headers and rows
             complete_table.append(
                 table_left_border
@@ -56,9 +56,9 @@ def _format_table(table: list[Any], colors: list[Colors] | None = None, truthy: 
                 + table_right_boder
             )
 
-        if truthy:
+        if truthy is not None:
             # Check that the truthy column exists
-            valid_truthy_values = isinstance(truthy, int) and 0 < truthy < len(line)
+            valid_truthy_values = isinstance(truthy, int) and 0 <= truthy < len(line)
             if not valid_truthy_values:
                 raise ValueError(f"The column specified for truthy values does not exist. Column: {truthy}")
 
