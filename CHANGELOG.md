@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v4.0.1 (2026-12-28)
+
+- Fixes duplicate or misplaced horizontal separators when rows repeat or match the headers
+- Adds support for coloring rows based on the first column with `truthy=0`
+- Corrects the type of the `colors` argument to a list of strings
+- Excludes tests from built wheels
+- Migrates license metadata to an SPDX expression
+- Bumps development dependencies and the Codecov GitHub Action
+- Corrects the README and docstrings and fixes a private variable typo
+
 ## v4.0.0 (2025-11-18)
 
 - Drops support for Python 3.8 and 3.9
