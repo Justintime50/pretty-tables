@@ -7,7 +7,7 @@ name = "pretty-tables"
 description = "Create pretty tables from headers and rows, perfect for console output."
 dynamic = ["version"]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Justintime50" }]
 urls = { Homepage = "http://github.com/justintime50/pretty-tables" }
