@@ -5,6 +5,7 @@
 - BREAKING: Drops support for Python 3.10
 - Fixes duplicate or misplaced horizontal separators when rows repeat or match the headers
 - Fixes coloring rows based on the first column when `truthy=0`
+- Fixes table alignment for wide Unicode characters and multiline cells
 - Corrects the type of the `colors` argument to a list of strings
 - Excludes tests from built wheels
 - Migrates license metadata to an SPDX expression

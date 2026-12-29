@@ -124,3 +124,84 @@ def test_create_table_with_truthy_first_column():
         f"| {cyan}True {reset} | {cyan}x{reset} |",
         f"| {purple}False{reset} | {purple}y{reset} |",
     ]
+
+
+def test_create_table_with_wide_unicode():
+    """Tests that wide CJK characters, emoji, combining marks and emoji selectors align by display width."""
+    output = pretty_tables.create(
+        headers=["City", "Status"],
+        rows=[
+            ["東京", "🚀 Launch"],
+            ["日本語テスト", "❤️ Done"],
+            ["cafe\u0301", "Osaka"],
+        ],
+    )
+
+    assert output.splitlines() == [
+        "| City         | Status    |",
+        "| ------------ | --------- |",
+        "| 東京         | 🚀 Launch |",
+        "| 日本語テスト | ❤️ Done   |",
+        "| cafe\u0301         | Osaka     |",
+    ]
+
+
+def test_create_table_with_multiline_cells():
+    """Tests that multiline cells, including CRLF line endings and multiline headers, render across multiple lines."""
+    output = pretty_tables.create(
+        headers=["Task", "Notes\nDetails"],
+        rows=[
+            ["Deploy", "Line 1\r\nLine 2"],
+            ["Release", "First\nSecond\nThird"],
+            ["Review", "Single line"],
+        ],
+    )
+
+    assert output.splitlines() == [
+        "| Task    | Notes       |",
+        "|         | Details     |",
+        "| ------- | ----------- |",
+        "| Deploy  | Line 1      |",
+        "|         | Line 2      |",
+        "| Release | First       |",
+        "|         | Second      |",
+        "|         | Third       |",
+        "| Review  | Single line |",
+    ]
+
+
+def test_create_table_with_multiline_colors():
+    output = pretty_tables.create(
+        headers=["City", "Status"],
+        rows=[["東京", "🚀 Launch\n🎉 Done"]],
+        colors=[pretty_tables.Colors.blue, pretty_tables.Colors.green],
+    )
+
+    blue = pretty_tables.Colors.blue
+    green = pretty_tables.Colors.green
+    reset = pretty_tables.Colors.reset
+    assert output.splitlines() == [
+        f"| {blue}City{reset} | {green}Status   {reset} |",
+        "| ---- | --------- |",
+        f"| {blue}東京{reset} | {green}🚀 Launch{reset} |",
+        f"| {blue}    {reset} | {green}🎉 Done  {reset} |",
+    ]
+
+
+def test_create_table_with_multiline_truthy():
+    output = pretty_tables.create(
+        headers=["Done", "Task"],
+        rows=[[True, "Build\nTest"], [False, "Ship"]],
+        truthy=0,
+    )
+
+    green = pretty_tables.Colors.green
+    red = pretty_tables.Colors.red
+    reset = pretty_tables.Colors.reset
+    assert output.splitlines() == [
+        f"| Done {reset} | Task {reset} |",
+        "| ----- | ----- |",
+        f"| {green}True {reset} | {green}Build{reset} |",
+        f"| {green}     {reset} | {green}Test {reset} |",
+        f"| {red}False{reset} | {red}Ship {reset} |",
+    ]
