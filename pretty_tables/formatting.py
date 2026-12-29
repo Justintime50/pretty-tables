@@ -25,7 +25,7 @@ class Colors:
     none = "\033[0m"  # Same as `reset`
 
 
-def _format_table(table: list[Any], colors: list[Colors] | None = None, truthy: int | None = None) -> str:
+def _format_table(table: list[Any], colors: list[str] | None = None, truthy: int | None = None) -> str:
     """Take table data and format it into a pretty table.
 
     This includes adding lines for columns and uniform spacing.

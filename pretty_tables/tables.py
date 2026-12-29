@@ -3,7 +3,6 @@ from typing import (
 )
 
 from pretty_tables.formatting import (
-    Colors,
     _format_table,
 )
 
@@ -12,7 +11,7 @@ def create(
     headers: list[Any],
     rows: list[list[Any]],
     empty_cell_placeholder: str | None = None,
-    colors: list[Colors] | None = None,
+    colors: list[str] | None = None,
     truthy: int | None = None,
 ) -> str:
     """Create a pretty table with headers and rows.
