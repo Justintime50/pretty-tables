@@ -32,7 +32,7 @@ def _format_table(table: list[Any], colors: list[str] | None = None, truthy: int
 
     Args:
         - table: The list defining the table to be formatted.
-        - colors: A list of Colors for each row. If truthy is set to True, colors should
+        - colors: A list of Colors for each column. If truthy is not None, colors should
         be set to None, or a list of colors length 2, where the first color is to be used for
         true values and the second color is to be used for false values.
         - truthy: Index of the column to be compared for truthy values. If truthy is not None
@@ -41,7 +41,7 @@ def _format_table(table: list[Any], colors: list[str] | None = None, truthy: int
     complete_table = []
     table_left_border = "| "
     table_column_divider = " | "
-    table_right_boder = " |"
+    table_right_border = " |"
     table_header_divider = "-"
     col_widths = [max(len(str(item)) for item in column) for column in zip(*table)]
 
@@ -53,7 +53,7 @@ def _format_table(table: list[Any], colors: list[str] | None = None, truthy: int
                 + table_column_divider.join(
                     "{:{}}".format(table_header_divider * col_widths[i], col_widths[i]) for i, item in enumerate(line)
                 )
-                + table_right_boder
+                + table_right_border
             )
 
         if truthy is not None:
@@ -74,7 +74,7 @@ def _format_table(table: list[Any], colors: list[str] | None = None, truthy: int
                     f"{item!s:{col_widths[i]}}{Colors.reset}"
                     for i, item in enumerate(line)
                 )
-                + table_right_boder
+                + table_right_border
             )
         elif not truthy and colors is not None:
             # Set custom colors
@@ -84,14 +84,14 @@ def _format_table(table: list[Any], colors: list[str] | None = None, truthy: int
                     f"{colors[i] if len(colors) > i else Colors.none}{item!s:{col_widths[i]}}{Colors.reset}"
                     for i, item in enumerate(line)
                 )
-                + table_right_boder
+                + table_right_border
             )
         else:
             # No custom variables set, generate vanilla table
             complete_table.append(
                 table_left_border
                 + table_column_divider.join("{:{}}".format(str(item), col_widths[i]) for i, item in enumerate(line))
-                + table_right_boder
+                + table_right_border
             )
 
     formatted_table = "\n".join(complete_table)

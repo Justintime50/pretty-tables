@@ -54,8 +54,8 @@ table = pretty_tables.create(
     headers=headers,
     rows=rows,
     empty_cell_placeholder='No data',  # Optional: override the default `None` with a custom string
-    colors=colors,  # Optional: mutually exclusive with `truthy`
-    # truthy=3,  # Optional: integer of the column you want to check for truthy values on, mutually exclusive with `colors`
+    colors=colors,  # Optional: colors for each column; with truthy, pass two colors
+    # truthy=3,  # Optional: zero-based index of the column to check for truthy values
 )
 
 print(table)
@@ -63,7 +63,7 @@ print(table)
 
 ### Colors
 
-You can also color each column differently by using the `colors` argument and passing a list of colors from the `pretty_tables.Colors` class. The input list must match the length of the headers list.
+You can also color each column differently by using the `colors` argument and passing a list of colors from the `pretty_tables.Colors` class. Columns without a matching color use the default formatting. When combined with the `truthy` index, pass exactly two colors: the first colors rows where that column is truthy, and the second colors the remaining rows.
 
 - black
 - blue

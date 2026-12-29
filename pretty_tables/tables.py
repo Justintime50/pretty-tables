@@ -16,17 +16,15 @@ def create(
 ) -> str:
     """Create a pretty table with headers and rows.
 
-    We do this by validating the headers and rows are valid lists
-    and are set, then convert all items to strings and append
-    them to their respective row, then append each row to the table.
-    We replace empty items with a placeholder and finally return
-    the validated, generated, formatted table.
+    Validates that the headers and rows are non-empty lists,
+    replaces empty items with a placeholder, converts each item
+    to a string and returns the formatted table.
 
     Args:
         - headers: a list of headers for the table.
         - rows: A list of rows for the table.
         - empty_cell_placeholder: The value to be placed in cells with no data.
-        - colors: A list of Colors for each row.
+        - colors: A list of Colors for each column.
         - truthy: Index of the column to be compared for truthy values. If truthy is not None
         truth comparison will override all other formats.
     """
@@ -55,6 +53,7 @@ def _validate_table_input(
     Args:
         - headers: A list of headers for the table.
         - rows: A list of lists matching the length of headers for each row.
+        - truthy: Index of the column to be compared for truthy values.
         - colors: A list of Colors for each column.
     """
     if not headers or not isinstance(headers, list):
