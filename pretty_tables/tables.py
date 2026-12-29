@@ -3,7 +3,6 @@ from typing import (
 )
 
 from pretty_tables.formatting import (
-    Colors,
     _format_table,
 )
 
@@ -12,22 +11,20 @@ def create(
     headers: list[Any],
     rows: list[list[Any]],
     empty_cell_placeholder: str | None = None,
-    colors: list[Colors] | None = None,
+    colors: list[str] | None = None,
     truthy: int | None = None,
 ) -> str:
     """Create a pretty table with headers and rows.
 
-    We do this by validating the headers and rows are valid lists
-    and are set, then convert all items to strings and append
-    them to their respective row, then append each row to the table.
-    We replace empty items with a placeholder and finally return
-    the validated, generated, formatted table.
+    Validates that the headers and rows are non-empty lists,
+    replaces empty items with a placeholder, converts each item
+    to a string and returns the formatted table.
 
     Args:
         - headers: a list of headers for the table.
         - rows: A list of rows for the table.
         - empty_cell_placeholder: The value to be placed in cells with no data.
-        - colors: A list of Colors for each row.
+        - colors: A list of Colors for each column.
         - truthy: Index of the column to be compared for truthy values. If truthy is not None
         truth comparison will override all other formats.
     """
@@ -56,6 +53,7 @@ def _validate_table_input(
     Args:
         - headers: A list of headers for the table.
         - rows: A list of lists matching the length of headers for each row.
+        - truthy: Index of the column to be compared for truthy values.
         - colors: A list of Colors for each column.
     """
     if not headers or not isinstance(headers, list):
@@ -69,7 +67,7 @@ def _validate_table_input(
     if colors:
         if not isinstance(colors, list):
             raise ValueError("Colors are set but are not a proper list.")
-        if truthy:
+        if truthy is not None:
             # Check if the input has the correct number of colors for truthy coloring
             valid_num_color_entries = {0, 2}
             if colors and (len(colors) not in valid_num_color_entries):
