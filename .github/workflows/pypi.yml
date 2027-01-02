@@ -3,7 +3,10 @@ name: pypi
 on:
   release:
     types: [published]
-  workflow_dispatch: ~
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   release:
@@ -12,10 +15,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: '3.15'
       - name: Build package
         run: just install build
       - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

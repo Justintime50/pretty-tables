@@ -6,21 +6,25 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: '3.15'
-      - run: just install lint
+      - run: just install lint bandit
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         pythonversion: ['3.11', '3.12', '3.13', '3.14', '3.15']
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: ${{ matrix.pythonversion }}
       - run: just install coverage
@@ -28,10 +32,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: '3.15'
       - run: just install coverage
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
